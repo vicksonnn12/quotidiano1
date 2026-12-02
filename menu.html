@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menú | Quotidiano</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #fff9ed;
+      color: #493e32;
+      font: 16px/1.8 Arial, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 5px;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    /* ENCABEZADO */
+
+    header {
+      background: #f3e7cc;
+    }
+
+    .cabecera {
+      max-width: 1240px;
+      min-height: 100px;
+      margin: auto;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+    }
+
+    .logo {
+      display: block;
+      width: 240px;
+      height: auto;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    nav a:hover,
+    nav a[aria-current="page"] {
+      color: #a74930;
+      text-decoration: underline;
+    }
+
+    /* CARTA SIN BOTÓN */
+
+    .carta {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .carta img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #f3e7cc;
+      padding-top: 55px;
+      overflow: hidden;
+    }
+
+    .contactos {
+      max-width: 1120px;
+      margin: auto;
+      padding: 0 30px 55px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      color: #a97c5c;
+    }
+
+    .redes {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .redes a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .redes a:hover {
+      opacity: 0.7;
+    }
+
+    .redes img {
+      display: block;
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .contacto-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contacto-footer a {
+      text-decoration: none;
+    }
+
+    .contacto-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .marca-footer {
+      display: block;
+      width: 92%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #a74930;
+      outline-offset: 5px;
+    }
+
+    /* TABLET Y CELULAR */
+
+    @media (max-width: 950px) {
+      .cabecera {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .logo {
+        width: 210px;
+      }
+
+      nav {
+        gap: 12px 20px;
+      }
+
+      .contactos {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .contactos a {
+        overflow-wrap: anywhere;
+      }
+
+      .redes {
+        margin-bottom: 15px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="cabecera">
+      <a href="index.html" aria-label="Quotidiano, inicio">
+        <img
+          class="logo"
+          src="imagenes/logo.png"
+          alt="Quotidiano"
+        >
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacion" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+<nav id="navegacion" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="menu.html" aria-current="page">Menú</a>
+        <a href="especialidades.html">Especialidades</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="carta" aria-label="Carta de Quotidiano">
+    <picture><source media="(max-width: 767px)" srcset="imagenes/carta-menu-movil.png"><img
+      src="imagenes/carta-menu.png"
+      alt="Carta de Quotidiano: pastas, salsas, platos especiales, opciones para compartir y extras."
+    >
+</picture>
+  </main>
+
+  <footer>
+    <div class="contactos">
+      <div
+        class="redes"
+        role="group"
+        aria-label="Redes sociales de Quotidiano"
+      >
+        <a
+          href="https://www.instagram.com/quotidiano_arg/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram de Quotidiano: @quotidiano_arg"
+        >
+          <img
+            src="imagenes/instagram.png"
+            alt=""
+            width="24"
+            height="24"
+          >
+        </a>
+
+        <img
+          src="imagenes/facebook.png"
+          alt="Facebook"
+          width="24"
+          height="24"
+        >
+
+        <img
+          src="imagenes/youtube.png"
+          alt="YouTube"
+          width="24"
+          height="24"
+        >
+
+        <img
+          src="imagenes/whatsapp.png"
+          alt="WhatsApp"
+          width="24"
+          height="24"
+        >
+
+        <img
+          src="imagenes/tiktok.png"
+          alt="TikTok"
+          width="24"
+          height="24"
+        >
+      </div>
+
+      <div class="contacto-footer">
+        <a href="mailto:Quotidiano@gmail.com">
+          Quotidiano@gmail.com
+        </a>
+
+        <a href="tel:+5491161293469">
+          +54 9 11 6129 3469
+        </a>
+      </div>
+    </div>
+
+    <img
+      class="marca-footer"
+      src="imagenes/marca-footer.png"
+      alt="Quotidiano"
+    >
+  </footer>
+
+<script src="responsive.js"></script>
+</body>
+</html>

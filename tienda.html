@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda | Quotidiano</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --fondo: #fff9ed;
+      --crema: #f3e7cc;
+      --rojo: #a74930;
+      --texto: #493e32;
+      --borde: #ddcdb4;
+    }
+
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--texto);
+      font: 16px/1.6 Arial, sans-serif;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--rojo);
+      font-family: Georgia, serif;
+      font-weight: normal;
+    }
+
+    h1,
+    h2 {
+      font-size: 32px;
+      line-height: 1.3;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--rojo);
+      outline-offset: 4px;
+    }
+
+    /* ENCABEZADO */
+
+    header {
+      background: var(--crema);
+    }
+
+    .cabecera {
+      max-width: 1240px;
+      min-height: 100px;
+      margin: auto;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+    }
+
+    .logo {
+      display: block;
+      width: 240px;
+      height: auto;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    nav a:hover,
+    nav a[aria-current="page"] {
+      color: var(--rojo);
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    /* TIENDA */
+
+    main {
+      max-width: 1240px;
+      margin: auto;
+      padding: 55px 30px 80px;
+    }
+
+    .presentacion {
+      margin-bottom: 35px;
+    }
+
+    .presentacion h1 {
+      margin: 0 0 10px;
+    }
+
+    .presentacion p {
+      margin: 0;
+    }
+
+    .boton {
+      display: inline-block;
+      border: 1px solid var(--rojo);
+      background: var(--rojo);
+      color: white;
+      padding: 12px 20px;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .boton:hover {
+      background: #803721;
+    }
+
+    .boton:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .categorias {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .categorias button {
+      padding: 10px 18px;
+      border: 1px solid var(--borde);
+      border-radius: 30px;
+      color: var(--texto);
+      background: transparent;
+    }
+
+    .categorias button[aria-pressed="true"] {
+      background: var(--rojo);
+      border-color: var(--rojo);
+      color: white;
+    }
+
+    .tienda-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px 20px;
+    }
+
+    .producto {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .producto img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      background: var(--crema);
+    }
+
+    .producto h3 {
+      font-size: 23px;
+      line-height: 1.25;
+      margin: 16px 0 6px;
+    }
+
+    .producto p {
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+
+    .producto .precio {
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: auto;
+    }
+
+    .producto button {
+      width: 100%;
+    }
+
+    /* CARRITO */
+
+    .carrito {
+      position: sticky;
+      top: 20px;
+      padding: 24px;
+      border: 1px solid var(--borde);
+      background: #faf0dc;
+    }
+
+    .carrito h2 {
+      margin: 0 0 22px;
+      font-size: 28px;
+    }
+
+    .item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .item-titulo {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-titulo strong {
+      font-size: 15px;
+    }
+
+    .quitar {
+      border: 0;
+      background: transparent;
+      color: var(--rojo);
+      text-decoration: underline;
+      padding: 0;
+      font-size: 13px;
+    }
+
+    .item-abajo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .cantidad {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--borde);
+    }
+
+    .cantidad button {
+      border: 0;
+      background: transparent;
+      color: var(--texto);
+      width: 34px;
+      height: 34px;
+      font-size: 20px;
+    }
+
+    .cantidad span {
+      min-width: 25px;
+      text-align: center;
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 24px 0;
+      font-size: 20px;
+    }
+
+    .carrito > .boton {
+      width: 100%;
+    }
+
+    /* FINALIZAR COMPRA */
+
+    .checkout {
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    .volver {
+      background: transparent;
+      color: var(--rojo);
+      border: 0;
+      padding: 0;
+      text-decoration: underline;
+    }
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0 0 28px;
+      min-width: 0;
+    }
+
+    legend {
+      font-family: Georgia, serif;
+      color: var(--rojo);
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 12px;
+      margin-top: 6px;
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      border-radius: 0;
+      background: #fffdf7;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .dos-columnas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .resumen {
+      padding: 25px;
+      background: var(--crema);
+    }
+
+    .resumen h3 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+
+    .resumen-linea {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--borde);
+      font-size: 14px;
+    }
+
+    .resumen-linea span:last-child {
+      white-space: nowrap;
+    }
+
+    /* CONFIRMACIÓN */
+
+    .confirmacion {
+      max-width: 650px;
+      margin: 35px auto;
+      text-align: center;
+      padding: 40px;
+      border: 1px solid var(--borde);
+    }
+
+    .confirmacion h1 {
+      margin-top: 0;
+    }
+
+    .confirmacion .boton {
+      margin-top: 20px;
+    }
+
+    .mensaje-flotante {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      max-width: calc(100% - 32px);
+      padding: 12px 22px;
+      background: var(--texto);
+      color: white;
+      text-align: center;
+      box-shadow: 0 4px 16px #0002;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--crema);
+      padding-top: 55px;
+      overflow: hidden;
+    }
+
+    .contactos {
+      max-width: 1120px;
+      margin: auto;
+      padding: 0 30px 55px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      color: #a97c5c;
+    }
+
+    .redes {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .redes a {
+      display: inline-flex;
+    }
+
+    .redes a:hover {
+      opacity: 0.7;
+    }
+
+    .redes img {
+      display: block;
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .contacto-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contacto-footer a {
+      text-decoration: none;
+    }
+
+    .contacto-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .marca-footer {
+      display: block;
+      width: 92%;
+      height: auto;
+      margin: auto;
+    }
+
+    /* TABLET Y CELULAR */
+
+    @media (max-width: 1100px) {
+      .productos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cabecera {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .tienda-layout,
+      .checkout-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .carrito {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 35px 20px 55px;
+      }
+
+      .logo {
+        width: 210px;
+      }
+
+      nav {
+        gap: 12px 20px;
+      }
+
+      h1,
+      h2 {
+        font-size: 28px;
+      }
+
+      .producto h3 {
+        font-size: 21px;
+      }
+
+      .producto .boton {
+        padding: 11px 8px;
+        font-size: 14px;
+      }
+
+      .dos-columnas {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .confirmacion {
+        padding: 25px 18px;
+      }
+
+      .contactos {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .contacto-footer a {
+        overflow-wrap: anywhere;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="cabecera">
+      <a href="index.html" aria-label="Quotidiano, inicio">
+        <img
+          class="logo"
+          src="imagenes/logo.png"
+          alt="Quotidiano"
+        >
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacion" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+<nav id="navegacion" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="tienda.html" aria-current="page">Tienda</a>
+        <a href="menu.html">Menú</a>
+        <a href="especialidades.html">Especialidades</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- CATÁLOGO -->
+    <div id="vista-tienda">
+      <div class="presentacion">
+        <h1>Estamos en tu casa</h1>
+        <p>Pasta fresca, salsas y algo más para compartir.</p>
+      </div>
+
+      <div class="categorias" aria-label="Filtrar productos">
+        <button
+          type="button"
+          data-categoria="todos"
+          aria-pressed="true"
+        >
+          Todos
+        </button>
+
+        <button
+          type="button"
+          data-categoria="pastas"
+          aria-pressed="false"
+        >
+          Pastas frescas
+        </button>
+
+        <button
+          type="button"
+          data-categoria="salsas"
+          aria-pressed="false"
+        >
+          Salsas
+        </button>
+
+        <button
+          type="button"
+          data-categoria="complementos"
+          aria-pressed="false"
+        >
+          Complementos
+        </button>
+      </div>
+
+      <div class="tienda-layout">
+        <div id="productos" class="productos"></div>
+
+        <!-- CARRITO -->
+        <aside
+          id="carrito"
+          class="carrito"
+          aria-label="Carrito de compras"
+        >
+          <button id="cerrar-carrito" class="cerrar-carrito" type="button" aria-label="Cerrar carrito">×</button><h2 id="titulo-carrito">Tu pedido</h2>
+
+          <div id="items-carrito"></div>
+
+          <div class="total">
+            <span>Total</span>
+            <strong id="total-carrito">$0</strong>
+          </div>
+
+          <button
+            id="ir-checkout"
+            class="boton"
+            type="button"
+            disabled
+          >
+            Continuar con la compra
+          </button>
+        </aside>
+      </div>
+    </div>
+
+    <button class="barra-carrito" id="abrir-carrito" type="button" aria-controls="carrito" aria-expanded="false"><span>Tu carrito · <span id="cantidad-movil">0</span></span><strong id="total-movil">$0</strong></button><div id="fondo-carrito" hidden></div>
+<!-- FINALIZAR COMPRA -->
+    <section id="vista-checkout" class="checkout" hidden>
+      <button id="volver-tienda" class="volver" type="button">
+        ← Volver a la tienda
+      </button>
+
+      <h1 id="titulo-checkout" tabindex="-1">
+        Finalizá tu pedido
+      </h1>
+
+      <div class="checkout-layout">
+        <form id="form-compra">
+
+          <fieldset>
+            <legend>1. Tus datos</legend>
+
+            <div class="dos-columnas">
+              <label>
+                Nombre
+                <input
+                  name="nombre"
+                  autocomplete="given-name"
+                  maxlength="60"
+                  required
+                >
+              </label>
+
+              <label>
+                Apellido
+                <input
+                  name="apellido"
+                  autocomplete="family-name"
+                  maxlength="60"
+                  required
+                >
+              </label>
+            </div>
+
+            <label>
+              Email
+              <input
+                type="email"
+                name="email"
+                autocomplete="email"
+                required
+              >
+            </label>
+
+            <label>
+              Teléfono
+              <input
+                type="tel"
+                name="telefono"
+                autocomplete="tel"
+                required
+              >
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Retiro del pedido</legend>
+
+            <label>
+              Elegí un local
+              <select name="local" required>
+                <option value="">Seleccioná una sucursal</option>
+                <option>Recoleta · Av. Callao 1299</option>
+                <option>Recoleta · Vicente López 2050</option>
+                <option>Palermo · Ugarteche 3208</option>
+                <option>Palermo · Arenales 3360</option>
+                <option>Caballito · Pedro Goyena 503</option>
+                <option>Las Cañitas · Migueletes 898</option>
+                <option>Nordelta · Château Portal</option>
+              </select>
+            </label>
+
+            <label>
+              Comentarios sobre tu pedido (opcional)
+              <textarea
+                name="comentarios"
+                maxlength="500"
+                placeholder="Escribí acá tu comentario"
+              ></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Forma de pago</legend>
+
+            <label>
+              Elegí cómo pagar al retirar
+              <select name="pago" required>
+                <option value="">Seleccioná una opción</option>
+                <option>Efectivo al retirar</option>
+                <option>Tarjeta en el local</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <button class="boton" type="submit">
+            Confirmar pedido
+          </button>
+        </form>
+
+        <aside class="resumen" aria-label="Resumen del pedido">
+          <h3>Resumen de tu compra</h3>
+
+          <div id="resumen-productos"></div>
+
+          <div class="resumen-linea">
+            <span>Retiro en local</span>
+            <span>Sin cargo</span>
+          </div>
+
+          <div class="total">
+            <span>Total</span>
+            <strong id="total-checkout"></strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONFIRMACIÓN -->
+    <section
+      id="vista-confirmacion"
+      class="confirmacion"
+      hidden
+    >
+      <h1 id="titulo-confirmacion" tabindex="-1">
+        ¡Pedido completado!
+      </h1>
+
+      <p id="saludo-confirmacion"></p>
+      <p id="numero-confirmacion"></p>
+      <p id="local-confirmacion"></p>
+      <p id="pago-confirmacion"></p>
+      <p id="importe-confirmacion"></p>
+
+      <button
+        id="seguir-comprando"
+        class="boton"
+        type="button"
+      >
+        Volver a la tienda
+      </button>
+    </section>
+
+  </main>
+
+  <div
+    id="mensaje"
+    class="mensaje-flotante"
+    role="status"
+    aria-live="polite"
+    hidden
+  ></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="contactos">
+      <div
+        class="redes"
+        role="group"
+        aria-label="Redes sociales de Quotidiano"
+      >
+        <a
+          href="https://www.instagram.com/quotidiano_arg/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram de Quotidiano: @quotidiano_arg"
+        >
+          <img
+            src="imagenes/instagram.png"
+            alt=""
+            width="24"
+            height="24"
+          >
+        </a>
+
+        <img
+          src="imagenes/facebook.png"
+          alt="Facebook"
+          width="24"
+          height="24"
+        >
+
+        <img
+          src="imagenes/youtube.png"
+          alt="YouTube"
+          width="24"
+          height="24"
+        >
+
+        <img
+          src="imagenes/whatsapp.png"
+          alt="WhatsApp"
+          width="24"
+          height="24"
+        >
+
+        <img
+          src="imagenes/tiktok.png"
+          alt="TikTok"
+          width="24"
+          height="24"
+        >
+      </div>
+
+      <div class="contacto-footer">
+        <a href="mailto:Quotidiano@gmail.com">
+          Quotidiano@gmail.com
+        </a>
+
+        <a href="tel:+5491161293469">
+          +54 9 11 6129 3469
+        </a>
+      </div>
+    </div>
+
+    <img
+      class="marca-footer"
+      src="imagenes/marca-footer.png"
+      alt="Quotidiano"
+    >
+  </footer>
+
+  <script>
+    /*
+      Prototipo académico:
+      la confirmación es local.
+      No procesa pagos ni envía pedidos a un servidor.
+    */
+
+    const productos = [
+      {
+        id: "spaghetti",
+        nombre: "Spaghetti",
+        categoria: "pastas",
+        detalle: "Pasta fresca sin cocinar · 500 g",
+        precio: 10000
+      },
+      {
+        id: "noquis",
+        nombre: "Ñoquis",
+        categoria: "pastas",
+        detalle: "Pasta fresca sin cocinar · 500 g",
+        precio: 11000
+      },
+      {
+        id: "ravioles",
+        nombre: "Ravioles",
+        categoria: "pastas",
+        detalle: "Pasta fresca rellena · 500 g",
+        precio: 20000
+      },
+      {
+        id: "agnolotti",
+        nombre: "Agnolotti",
+        categoria: "pastas",
+        detalle: "Pasta fresca rellena · 500 g",
+        precio: 21000
+      },
+      {
+        id: "tagliatelle",
+        nombre: "Tagliatelle",
+        categoria: "pastas",
+        detalle: "Pasta fresca sin cocinar · 500 g",
+        precio: 11500
+      },
+      {
+        id: "pappardelle",
+        nombre: "Pappardelle",
+        categoria: "pastas",
+        detalle: "Pasta fresca sin cocinar · 500 g",
+        precio: 12000
+      },
+      {
+        id: "salsa-pomodoro",
+        nombre: "Salsa pomodoro",
+        categoria: "salsas",
+        detalle: "Pote · 300 g",
+        precio: 4500
+      },
+      {
+        id: "salsa-cuatro-quesos",
+        nombre: "Salsa cuatro quesos",
+        categoria: "salsas",
+        detalle: "Pote · 300 g",
+        precio: 6000
+      },
+      {
+        id: "salsa-pesto",
+        nombre: "Pesto",
+        categoria: "salsas",
+        detalle: "Pote · 300 g",
+        precio: 5500
+      },
+      {
+        id: "salsa-hongos",
+        nombre: "Salsa de hongos",
+        categoria: "salsas",
+        detalle: "Pote · 300 g",
+        precio: 6500
+      },
+      {
+        id: "salsa-bolonesa",
+        nombre: "Salsa boloñesa",
+        categoria: "salsas",
+        detalle: "Pote · 300 g",
+        precio: 6000
+      },
+      {
+        id: "salsa-blanca",
+        nombre: "Salsa blanca",
+        categoria: "salsas",
+        detalle: "Pote · 300 g",
+        precio: 4000
+      },
+      {
+        id: "queso-rallado",
+        nombre: "Queso rallado",
+        categoria: "complementos",
+        detalle: "Pote · 150 g",
+        precio: 5000
+      },
+      {
+        id: "pan-blanco",
+        nombre: "Pan blanco",
+        categoria: "complementos",
+        detalle: "Por unidad",
+        precio: 6000
+      },
+      {
+        id: "pan-integral",
+        nombre: "Pan integral",
+        categoria: "complementos",
+        detalle: "Por unidad",
+        precio: 6500
+      }
+    ];
+
+    const claveCarrito = "quotidiano-carrito-demo-v1";
+
+    const formatoPrecio = new Intl.NumberFormat("es-AR", {
+      style: "currency",
+      currency: "ARS",
+      maximumFractionDigits: 0
+    });
+
+    let carrito = {};
+    let temporizador;
+
+    // Recuperar las cantidades guardadas.
+    try {
+      const guardado = JSON.parse(
+        localStorage.getItem(claveCarrito) || "{}"
+      );
+
+      for (const producto of productos) {
+        const cantidad = guardado?.[producto.id];
+
+        if (
+          Number.isInteger(cantidad) &&
+          cantidad > 0 &&
+          cantidad <= 99
+        ) {
+          carrito[producto.id] = cantidad;
+        }
+      }
+    } catch {
+      carrito = {};
+    }
+
+    function precio(valor) {
+      return formatoPrecio.format(valor);
+    }
+
+    function guardarCarrito() {
+      try {
+        localStorage.setItem(
+          claveCarrito,
+          JSON.stringify(carrito)
+        );
+      } catch {
+        // El carrito también funciona sin almacenamiento.
+      }
+    }
+
+    function seleccionados() {
+      return productos.filter(
+        producto => carrito[producto.id]
+      );
+    }
+
+    function totalCompra() {
+      return seleccionados().reduce(
+        (total, producto) =>
+          total + producto.precio * carrito[producto.id],
+        0
+      );
+    }
+
+    function mostrarMensaje(texto) {
+      const mensaje = document.getElementById("mensaje");
+
+      mensaje.textContent = texto;
+      mensaje.hidden = false;
+
+      clearTimeout(temporizador);
+
+      temporizador = setTimeout(() => {
+        mensaje.hidden = true;
+      }, 2200);
+    }
+
+    function mostrarProductos(categoria = "todos") {
+      const visibles = productos.filter(
+        producto =>
+          categoria === "todos" ||
+          producto.categoria === categoria
+      );
+
+      document.getElementById("productos").innerHTML =
+        visibles.map(producto => `
+          <article class="producto">
+            <img
+              src="imagenes/${producto.id}.png"
+              alt="${producto.nombre}"
+              loading="lazy"
+              width="400"
+              height="400"
+            >
+
+            <h3>${producto.nombre}</h3>
+
+            <p>${producto.detalle}</p>
+
+            <p class="precio">
+              ${precio(producto.precio)}
+            </p>
+
+            <button
+              class="boton"
+              type="button"
+              data-agregar="${producto.id}"
+              aria-label="Agregar ${producto.nombre} al carrito"
+            >
+              <span class="agregar-texto">Agregar al carrito</span><span class="agregar-signo" aria-hidden="true">+</span>
+            </button>
+          </article>
+        `).join("");
+    }
+
+    function actualizarCarrito() {
+      const elegidos = seleccionados();
+      const contenedor =
+        document.getElementById("items-carrito");
+
+      if (!elegidos.length) {
+        contenedor.innerHTML = `
+          <p>
+            Tu carrito está vacío.
+            Elegí tus productos para empezar.
+          </p>
+        `;
+      } else {
+        contenedor.innerHTML = elegidos.map(producto => `
+          <div class="item">
+            <div class="item-titulo">
+              <strong>${producto.nombre}</strong>
+
+              <button
+                class="quitar"
+                type="button"
+                data-quitar="${producto.id}"
+                aria-label="Quitar ${producto.nombre} del carrito"
+              >
+                Quitar
+              </button>
+            </div>
+
+            <div class="item-abajo">
+              <div class="cantidad">
+                <button
+                  type="button"
+                  data-restar="${producto.id}"
+                  aria-label="Restar una unidad de ${producto.nombre}"
+                >
+                  −
+                </button>
+
+                <span>${carrito[producto.id]}</span>
+
+                <button
+                  type="button"
+                  data-sumar="${producto.id}"
+                  aria-label="Sumar una unidad de ${producto.nombre}"
+                >
+                  +
+                </button>
+              </div>
+
+              <strong>
+                ${precio(
+                  producto.precio * carrito[producto.id]
+                )}
+              </strong>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("total-carrito").textContent =
+        precio(totalCompra());
+
+      document.getElementById("ir-checkout").disabled =
+        elegidos.length === 0;
+
+      document.getElementById("cantidad-movil").textContent = Object.values(carrito).reduce((a,b)=>a+b,0);
+      document.getElementById("total-movil").textContent = precio(totalCompra());
+      guardarCarrito();
+    }
+
+    function sumarProducto(id) {
+      if (!productos.some(producto => producto.id === id)) {
+        return false;
+      }
+
+      if ((carrito[id] || 0) >= 99) {
+        mostrarMensaje("Máximo de 99 unidades por producto.");
+        return false;
+      }
+
+      carrito[id] = (carrito[id] || 0) + 1;
+      actualizarCarrito();
+
+      return true;
+    }
+
+    document.getElementById("productos").addEventListener(
+      "click",
+      evento => {
+        const boton =
+          evento.target.closest("[data-agregar]");
+
+        if (!boton) return;
+
+        if (sumarProducto(boton.dataset.agregar)) {
+          mostrarMensaje("Producto agregado al carrito.");
+        }
+      }
+    );
+
+    document.querySelector(".categorias").addEventListener(
+      "click",
+      evento => {
+        const boton =
+          evento.target.closest("[data-categoria]");
+
+        if (!boton) return;
+
+        document.querySelectorAll(
+          "[data-categoria]"
+        ).forEach(elemento => {
+          elemento.setAttribute(
+            "aria-pressed",
+            String(elemento === boton)
+          );
+        });
+
+        mostrarProductos(boton.dataset.categoria);
+      }
+    );
+
+    document.getElementById("items-carrito").addEventListener(
+      "click",
+      evento => {
+        const boton = evento.target.closest("button");
+
+        if (!boton) return;
+
+        if (boton.dataset.sumar) {
+          sumarProducto(boton.dataset.sumar);
+          return;
+        }
+
+        if (boton.dataset.restar) {
+          const id = boton.dataset.restar;
+
+          carrito[id]--;
+
+          if (carrito[id] <= 0) {
+            delete carrito[id];
+          }
+        }
+
+        if (boton.dataset.quitar) {
+          delete carrito[boton.dataset.quitar];
+        }
+
+        actualizarCarrito();
+      }
+    );
+
+    function cambiarVista(vista) {
+      window.cerrarCarritoMovil?.(false);
+      document.getElementById("abrir-carrito").hidden = vista !== "tienda";
+      ["tienda", "checkout", "confirmacion"].forEach(nombre => {
+        document.getElementById(
+          "vista-" + nombre
+        ).hidden = nombre !== vista;
+      });
+
+      document.getElementById("mensaje").hidden = true;
+
+      window.scrollTo({
+        top: 0,
+        behavior: "auto"
+      });
+    }
+
+    document.getElementById("ir-checkout").addEventListener(
+      "click",
+      () => {
+        if (!seleccionados().length) return;
+
+        document.getElementById(
+          "resumen-productos"
+        ).innerHTML = seleccionados().map(producto => `
+          <div class="resumen-linea">
+            <span>
+              ${carrito[producto.id]} × ${producto.nombre}
+            </span>
+
+            <span>
+              ${precio(
+                producto.precio * carrito[producto.id]
+              )}
+            </span>
+          </div>
+        `).join("");
+
+        document.getElementById(
+          "total-checkout"
+        ).textContent = precio(totalCompra());
+
+        cambiarVista("checkout");
+
+        document.getElementById(
+          "titulo-checkout"
+        ).focus();
+      }
+    );
+
+    document.getElementById("volver-tienda").addEventListener(
+      "click",
+      () => {
+        cambiarVista("tienda");
+      }
+    );
+
+    document.getElementById("form-compra").addEventListener(
+      "submit",
+      evento => {
+        evento.preventDefault();
+
+        if (!seleccionados().length) {
+          cambiarVista("tienda");
+          return;
+        }
+
+        const formulario = evento.currentTarget;
+
+        if (!formulario.reportValidity()) return;
+
+        const datos = new FormData(formulario);
+
+        const numero =
+          "QT-" + Date.now().toString().slice(-10);
+
+        document.getElementById(
+          "saludo-confirmacion"
+        ).textContent =
+          "¡Gracias por tu compra, " +
+          datos.get("nombre").trim() +
+          "!";
+
+        document.getElementById(
+          "numero-confirmacion"
+        ).textContent =
+          "Número de orden: " + numero;
+
+        document.getElementById(
+          "local-confirmacion"
+        ).textContent =
+          "Sucursal: " + datos.get("local");
+
+        document.getElementById(
+          "pago-confirmacion"
+        ).textContent =
+          "Forma de pago: " + datos.get("pago");
+
+        document.getElementById(
+          "importe-confirmacion"
+        ).textContent =
+          "Total: " + precio(totalCompra());
+
+        carrito = {};
+        actualizarCarrito();
+        formulario.reset();
+
+        cambiarVista("confirmacion");
+
+        document.getElementById(
+          "titulo-confirmacion"
+        ).focus();
+      }
+    );
+
+    document.getElementById(
+      "seguir-comprando"
+    ).addEventListener("click", () => {
+      cambiarVista("tienda");
+    });
+
+    mostrarProductos();
+    actualizarCarrito();
+  </script>
+
+<script src="responsive.js"></script>
+</body>
+</html>

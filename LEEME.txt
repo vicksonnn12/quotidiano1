@@ -1,0 +1,12 @@
+QUOTIDIANO — COMPUTADORA Y CELULAR
+
+Abrí esta carpeta en Visual Studio Code y ejecutá index.html con Live Server.
+Las cinco páginas comparten responsive.css y responsive.js. Conservá ambos archivos junto a los HTML. Las carpetas imagenes y videos deben permanecer dentro de Quotidiano.
+
+Cambios: menú hamburguesa hasta 1024 px; tamaños compactos hasta 767 px; carrito móvil fijo con panel desplegable; botones +; carta-menu-movil.png en celulares; Contacto sin ilustración.
+
+VERIFICACIÓN
+Comprobado: rutas locales de los cinco HTML sin archivos faltantes y sintaxis de JavaScript sin errores.
+Corregido: se retiró la ilustración de Contacto a pedido; la carta estaba oculta en celular sin reemplazo.
+Pendiente: comprobación visual e interacción en Safari, Chrome y teléfono físico. El navegador de pruebas no pudo iniciarse en este entorno. No se dan esas pruebas por aprobadas.
+El formulario de contacto y la confirmación de compra son locales para la presentación; no envían correos, pedidos ni cobran dinero.
